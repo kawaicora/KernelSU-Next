@@ -138,7 +138,8 @@ int __init kernelsu_init(void)
 
 	ksu_sulog_init();
 
-	ksu_adb_root_init();
+	/* [disabled] adb_root init: atomic-context kern_path -> scheduling-while-atomic on 4.14 */
+	//ksu_adb_root_init();
 
 	ksu_shell_su_adb_only_init();
 
@@ -229,8 +230,9 @@ void __exit kernelsu_exit(void)
 
 	ksu_sulog_exit();
 
-	ksu_adb_root_exit();
-
+	/* [disabled] adb_root exit */
+	// ksu_adb_root_exit();
+	
 	ksu_shell_su_adb_only_exit();
 
 	ksu_feature_exit();
